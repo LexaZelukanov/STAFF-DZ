@@ -1,0 +1,46 @@
+{% extends 'staff/base.html' %}
+
+{% block title %}Список сотрудников{% endblock %}
+
+{% block content %}
+<div class="content">
+    <h1>Список сотрудников</h1>
+    
+    <div class="table-container">
+        <table class="employee-table">
+            <thead>
+                <tr>
+                    <th>Главная Распорядок</th>
+                    <th>Тэб. номер</th>
+                    <th>ФИО</th>
+                    <th>email</th>
+                    <th>телефон</th>
+                    <th>должность</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for employee in employees %}
+                <tr>
+                    <td></td>
+                    <td><strong>{{ employee.tab_number }}</strong></td>
+                    <td>{{ employee.full_name }}</td>
+                    <td>{{ employee.email }}</td>
+                    <td>{{ employee.phone }}</td>
+                    <td>{{ employee.position }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 20px; color: #8b6914;">
+                        Нет сотрудников
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="add-button">
+        <a href="{% url 'add_employee' %}" class="btn">Добавить</a>
+    </div>
+</div>
+{% endblock %}

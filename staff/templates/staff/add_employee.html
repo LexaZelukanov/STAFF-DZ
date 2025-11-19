@@ -1,0 +1,50 @@
+{% extends 'staff/base.html' %}
+
+{% block title %}Добавить сотрудника{% endblock %}
+
+{% block content %}
+<div class="content">
+    <div class="add-employee-content">
+        <h1 class="page-title">ВСЕМ ХАЙ Я ЖЕСТКИЙ ПРОГРАМИСТ</h1>
+        <h2 class="page-subtitle">Добавить сотрудника</h2>
+
+
+        <div class="new-employee-section">
+            <div class="new-employee-title">НОВЫЙ СОТРУДНИК</div>
+
+            <form method="post" class="employee-form">
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <div class="form-label">Табельный номер</div>
+                    <input type="text" name="tab_number" class="form-input" placeholder="00004" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-label">Email</div>
+                    <input type="email" name="email" class="form-input" placeholder="email@company.com" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-label">ФИО</div>
+                    <input type="text" name="full_name" class="form-input" placeholder="Иванов Иван Иванович" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-label">Телефон</div>
+                    <input type="tel" name="phone" class="form-input" placeholder="8(495)123 45 67" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-label">Должность</div>
+                    <input type="text" name="position" class="form-input" placeholder="Должность" required>
+                </div>
+
+                <div class="save-btn-container">
+                    <button type="submit" class="btn save-btn">СОХРАНИТЬ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

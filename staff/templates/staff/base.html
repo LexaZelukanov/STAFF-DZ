@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Система управления сотрудниками{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <nav class="main-nav">
+            <a href="{% url 'employee_list' %}" class="nav-link {% if request.path == '/' %}active{% endif %}">Главная</a>
+            <a href="{% url 'schedule' %}" class="nav-link {% if request.path == '/schedule/' %}active{% endif %}">Распорядок</a>
+        </nav>
+
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>
